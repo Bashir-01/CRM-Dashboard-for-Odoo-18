@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+   <t t-name="my_module.CrmDashboard">
+      <div class="vh-100 overflow-auto bg-muted">
+            <div class="row m-3">
+                <div class="col-lg-7">
+                    <div class="row">
+                        <div class="col m-0 p-0">
+                            <div class="shadow-sm border m-2 p-4 bg-white rounded-3">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <h1 class="text-primary fw-bold">CRM Dashboard</h1>
+                                    <div>
+                                        <select class="form-select" t-on-change="onFilterChanged">
+                                            <option value="quarterly">This Quarter</option>
+                                            <option value="weekly">This Week</option>
+                                            <option value="monthly">This Month</option>
+                                            <option value="yearly" selected="selected">This Year</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                            <!-- Lead Tile-->
+                            <Tile t-props="{
+                                value : state.tileData.total_leads,
+                                name : 'Leads'
+                                }" t-on-click="getLeadsAction"/>
+                           <!-- Opportunity Tile-->
+                           <Tile t-props="{value : state.tileData.total_opportunity,
+                                            name : 'Opportunities'
+                                            }" t-on-click="getOpportunitiesAction"/>
+                           <!-- W/L -->
+                           <Tile t-props="{
+                                        value : state.tileData.total_won_leads + '/' + state.tileData.total_lost_leads,
+                                        name  : 'W / L',
+
+                                    }"/>
+                           <!--Expected Revenue -->
+                           <Tile t-props="{
+                                            value : state.tileData.currency + state.tileData.expected_revenue,
+                                            name : 'Expected Revenue'
+                                            }"/>
+                            <!-- Revenue -->
+                           <Tile t-props="{
+                                            value : state.tileData.currency + state.tileData.total_revenue,
+                                            name : 'Revenue'
+                                            }"/>
+                            <!-- Win Ratio -->
+                           <Tile t-props="{
+                                        value : state.tileData.win_ratio + '%',
+                                        name : 'Win Ratio',
+                                        won : state.tileData.total_won_leads,
+                                        lost : state.tileData.total_lost_leads,
+                                        }"/>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6 m-0 p-0">
+                            <div class="shadow-sm border m-2 p-4 bg-white rounded-3"
+                                t-att-style="'transition:transform 0.3s ease-in-out;' +
+                                (state.activityData.hovered ? 'transform:translateY(-5px);' : '')"
+                                t-on-mouseenter="() => this.state.activityData.hovered = true"
+                                t-on-mouseleave="() => this.state.activityData.hovered = false">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <h3 class="text-primary fw-bold">Activities </h3>
+                                </div>
+                                <ChartRenderer t-props="{
+                                    type: 'pie',
+                                    labels: state.activityData.labels || [],
+                                    datasets: state.activityData.datasets || [],
+                                    title: 'Activity Graph'
+                                    }"/>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 m-0 p-0">
+                            <div class="shadow-sm border m-2 p-4 bg-white rounded-3"
+                                t-att-style="'transition:transform 0.3s ease-in-out;'
+                                + (state.mediumData.hovered ? 'transform:translateY(-5px);' : '')"
+                                t-on-mouseenter="() => this.state.mediumData.hovered = true"
+                                t-on-mouseleave="() => this.state.mediumData.hovered = false">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <h3 class="text-primary fw-bold">Leads By Medium</h3>
+                                </div>
+                                <ChartRenderer t-props="{
+                                    type: 'doughnut',
+                                    labels: state.mediumData.labels || [],
+                                    datasets: state.mediumData.datasets || [],
+                                    title: 'Leads By Medium'
+                                    }"/>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="shadow-sm border rounded m-2 p-4 bg-white"
+                    t-att-style="'transition:transform 0.3s ease-in-out;'
+                    + (state.tableData.hovered ? 'transform:translateY(-5px);' : '')"
+                    t-on-mouseenter="() => this.state.tableData.hovered = true"
+                    t-on-mouseleave="() => this.state.tableData.hovered = false">
+                      <h4 class="text-primary fw-bold mb-3">Leads by Month</h4>
+                      <table class="table table-hover table-striped text-center">
+                        <thead class="bg-primary text-white">
+                          <tr>
+                            <th>Month</th>
+                            <th>Leads</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <t t-foreach="state.tableData" t-as="data" t-key="data.month">
+                            <tr>
+                              <td><t t-esc="data.month"/></td>
+                              <td class="fw-bold text-primary"><t t-esc="data.count"/></td>
+                            </tr>
+                          </t>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div class="shadow-sm border m-2 p-4 bg-white rounded-3"
+                        t-att-style="'transition:transform 0.3s ease-in-out;'
+                        + (state.campaignData.hovered ? 'transform:translateY(-5px);' : '')"
+                        t-on-mouseenter="() => this.state.campaignData.hovered = true"
+                        t-on-mouseleave="() => this.state.campaignData.hovered = false">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <h3 class="text-primary fw-bold">Leads By Campaign</h3>
+                        </div>
+                        <ChartRenderer t-props="{
+                            type: 'line',
+                            labels: state.campaignData.labels || [],
+                            datasets: state.campaignData.datasets || [],
+                            title: 'Leads By Campaign'
+                            }"/>
+                    </div>
+
+                    <div class="shadow-sm border m-2 p-4 bg-white rounded-3"
+                        t-att-style="'transition:transform 0.3s ease-in-out;'
+                        + (state.lostData.hovered ? 'transform:translateY(-5px);' : '')"
+                        t-on-mouseenter="() => this.state.lostData.hovered = true"
+                        t-on-mouseleave="() => this.state.lostData.hovered = false">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <h3 class="text-primary fw-bold">Lost Leads</h3>
+                        </div>
+                       <ChartRenderer  t-props="{
+                            type: 'bar',
+                            labels: state.lostData.labels || [],
+                            datasets: state.lostData.datasets || [],
+                            title: 'Lost Leads'
+                            }"/>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+   </t>
+</templates>

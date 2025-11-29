@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+   <t t-name="crm_dashboard.Tile">
+         <div class="col-lg-4 m-0 p-0">
+            <div class="shadow-sm border m-2 p-4 bg-white text-center rounded-3" role="button"
+                  t-attf-style=" transition: all 0.3s ease-in-out;"
+                  onmouseover="this.style.transform='translateY(-5px)'; "
+                  onmouseout="this.style.transform='none'; ">
+
+                <div class="h1 fw-bold text-dark" style="font-size: 48px"><span t-esc="props.value"/></div>
+                <div class="h3 text-muted"><span t-esc="props.name"/></div>
+            </div>
+        </div>
+   </t>
+</templates>

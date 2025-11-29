@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+   <t t-name="crm_dashboard.ChartRenderer">
+       <canvas t-ref="chart"/>
+   </t>
+</templates>

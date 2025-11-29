@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="crm_team_state_view_form" model="ir.ui.view">
+        <field name="name">crm.team.view.form.inherit.lead.state</field>
+        <field name="model">crm.team</field>
+        <field name="inherit_id" ref="sales_team.crm_team_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='company_id']" position="after">
+                        <field name="to_quotation_lead_state_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
